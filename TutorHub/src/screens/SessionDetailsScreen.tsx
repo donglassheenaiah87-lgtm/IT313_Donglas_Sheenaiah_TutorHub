@@ -210,7 +210,10 @@ export function SessionDetailsScreen({ navigation, route }: Props) {
         kind: 'info',
         text: `Reminder set! You will be notified in ${DEFAULT_REMINDER_DELAY_SECONDS} seconds for testing. Tap again to cancel.`,
       });
-    } catch {
+    } catch (err) {
+      if (__DEV__) {
+        console.warn('Reminder error:', err);
+      }
       setReminderMessage({
         kind: 'warning',
         text: 'Could not update the reminder on this device.',

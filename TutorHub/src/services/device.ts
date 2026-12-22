@@ -142,6 +142,14 @@ export async function scheduleSessionReminder(
   room: string,
   delaySeconds: number = DEFAULT_REMINDER_DELAY_SECONDS,
 ): Promise<ReminderResult> {
+  try {
+    await ensureAndroidNotificationChannel();
+  } catch (err) {
+    if (__DEV__) {
+      console.warn('Notification channel setup warning:', err);
+    }
+  }
+
   const current = await Notifications.getPermissionsAsync();
   let granted = current.granted;
   let canAskAgain = current.canAskAgain;
@@ -157,8 +165,6 @@ export async function scheduleSessionReminder(
     return { status: outcome };
   }
 
-  await ensureAndroidNotificationChannel();
-
   const notificationId = await Notifications.scheduleNotificationAsync({
     content: {
       title: `TutorHub Reminder: ${subject}`,
@@ -168,6 +174,7 @@ export async function scheduleSessionReminder(
     trigger: {
       type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
       seconds: delaySeconds,
+      repeats: false,
       channelId: Platform.OS === 'android' ? REMINDER_CHANNEL_ID : undefined,
     },
   });
