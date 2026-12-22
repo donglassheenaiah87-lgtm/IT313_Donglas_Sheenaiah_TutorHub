@@ -29,10 +29,11 @@
       },
       "predictiveBackGestureEnabled": false,
       "permissions": [
-        "ACCESS_COARSE_LOCATION",
-        "ACCESS_FINE_LOCATION",
-        "CAMERA",
-        "POST_NOTIFICATIONS"
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.CAMERA",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.RECORD_AUDIO"
       ]
     },
     "web": {
@@ -58,6 +59,12 @@
           "color": "#0F2A56"
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "158f17aa-387d-4a16-ba6e-74e9e775e78b"
+      }
+    },
+    "owner": "sheenaiah"
   }
 }
